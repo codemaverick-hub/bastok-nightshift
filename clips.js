@@ -5,7 +5,7 @@
 // Check the joins with:  python check-clips.py
 window.CLIP_XFADE = 0.4;
 window.CLIPS = [
-  { src: "art/elivira-window-seat-loop-v3.mp4", repeat: 6 },  // pose A: sipping tea, nodding (one-handle mug)
+  { src: "art/elivira-window-seat-loop-v3.mp4", repeat: 1 },  // pose A: one sip (B->A already has the first sip), one-handle mug
   { src: "art/elivira-a-to-b.mp4",              repeat: 1 },  // sets the mug down, leans back
   { src: "art/elivira-pose-b-loop.mp4",         repeat: 3 },  // pose B: resting against the window
   { src: "art/elivira-b-to-a.mp4",              repeat: 1 },  // picks the mug back up
