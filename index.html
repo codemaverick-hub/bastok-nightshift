@@ -11,7 +11,7 @@
   html, body { margin: 0; height: 100%; background: #0c0912; overflow: hidden; color: #f1e2c4; font-family: "IBM Plex Mono", Consolas, monospace; }
   body.idle { cursor: none; }
   #stage { position: fixed; inset: 0; overflow: hidden; }
-  #layer { position: absolute; inset: -4%; width: 108%; height: 108%; animation: drift 38s ease-in-out infinite alternate; }
+  #layer { position: absolute; inset: -4%; width: 108%; height: 108%; animation: drift 38s ease-in-out infinite alternate; will-change: transform; backface-visibility: hidden; }
   #bg, .bgv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .bgv { opacity: 0; transition: opacity var(--xf, .4s) linear; }
   .bgv.live { opacity: 1; z-index: 2; } .bgv.prev { opacity: 1; z-index: 1; transition: none; }
@@ -20,7 +20,7 @@
   body.metal .heat { opacity: calc(.35 + var(--energy) * .9); }
   select { background: #2a1d2c; color: #f1e2c4; border: 1px solid #5a3f4a; border-radius: 6px; padding: 5px 6px; font: inherit; flex: 1; }
   body.vid #bg { display: none; } body:not(.vid) .bgv { display: none; }
-  @keyframes drift { from { transform: scale(1) translate(0,0); } to { transform: scale(1.045) translate(-1.2%, -.8%); } }
+  @keyframes drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-1.2%,-.8%,0) scale(1.045); } }
   body.nodrift #layer { animation: none; }
   #fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .grain { position: fixed; inset: -50%; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
@@ -80,7 +80,7 @@
   body.suno #vol, body.suno #volLabel { display: none; }
 </style>
 </head>
-<body>
+<body class="nodrift">
 <div id="stage"><div id="layer"><img id="bg" alt=""><video class="bgv" muted playsinline preload="auto"></video><video class="bgv" muted playsinline preload="auto"></video></div><canvas id="fx"></canvas></div>
 <div class="heat"></div>
 <div class="grain"></div>
@@ -122,7 +122,7 @@
   <div class="row"><span style="width:52px">Dust</span><input id="dust" type="range" min="0" max="160" value="60"></div>
   <div class="row"><span style="width:52px">Embers</span><input id="embers" type="range" min="0" max="120" value="20"></div>
   <div class="row"><span style="width:52px">Snow</span><input id="snow" type="range" min="0" max="300" value="0"></div>
-  <div class="row"><label><input id="drift" type="checkbox" checked> Camera drift</label></div>
+  <div class="row"><label><input id="drift" type="checkbox"> Camera drift</label></div>
   <div class="row"><label><input id="titleOn" type="checkbox" checked> Title card</label><button id="exp">Save layout</button><label class="btn">Load<input id="imp" type="file" accept=".json" hidden></label><button id="clr">Clear</button></div>
   <div class="hint">Effects are saved per image. Click the title text to edit it.<br>H hide all · F fullscreen · Space play · E edit effects</div>
 </div>
