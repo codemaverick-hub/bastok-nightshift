@@ -73,6 +73,8 @@
   #sunoFrame { width: 100%; height: 0; border: 0; border-radius: 8px; background: #1b1530; display: block; transition: height .3s; }
   body.sunoOn #sunoFrame { height: 120px; }
   #sunoInfo { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+  #sunoLinks { display: flex; gap: 12px; margin-top: 5px; font-size: 11px; }
+  #sunoLinks a { color: #e8a25a; text-decoration: none; } #sunoLinks a:hover { text-decoration: underline; } #sunoLinks a[hidden] { display: none; }
   #autoNext { background: none; border: 0; padding: 0; color: #a8957a; font-size: 11px; text-decoration: underline dotted; }
   body.suno #play:not(.playing) { background: #e8a25a; color: #1a1018; border-color: #e8a25a; font-weight: 500; padding: 7px 18px; font-size: 14px;
     animation: pulse 2.2s ease-in-out infinite; }
@@ -111,6 +113,7 @@
   <div id="sunoBox">
     <iframe id="sunoFrame" title="Suno player" allow="autoplay; encrypted-media"></iframe>
     <div id="sunoInfo"><span class="hint" id="sunoHint">Streams from Suno · press ▶ Play</span><button id="autoNext" title="Click to pause or resume auto-advance"></button></div>
+    <div id="sunoLinks"><a id="songLink" target="_blank" rel="noopener" title="Opens this song on Suno, with its own volume control (stops it here)" hidden>Song on Suno ↗</a><a id="albumLink" target="_blank" rel="noopener" title="Opens the whole album as a Suno playlist (stops the music here)" hidden>Album on Suno ↗</a><span class="hint">volume: use Suno or your device</span></div>
   </div>
   <div class="row"><span id="volLabel">Vol</span><input id="vol" type="range" min="0" max="1" step=".01" value=".85"><label><input id="shuffle" type="checkbox"> Shuffle</label></div>
   <ol id="list"></ol>
@@ -395,11 +398,13 @@
   function sunoPlay(i) {
     cur = (i + playlist.length) % playlist.length; const tr = playlist[cur];
     sf.src = `https://suno.com/embed/${tr.id}?autoplay=true`;
+    setSongLink(tr);
     document.body.classList.add("sunoOn");
     // The countdown starts when the embed has loaded (that can take many seconds), plus a little buffer.
     sunoPlaying = true; held = false; loading = true; sunoLeft = tr.sec + 4;
     $("now").innerHTML = `♪ now playing — <b>${esc(tr.name)}</b>`; list(); sunoUI();
   }
+  function setSongLink(tr) { const a = $("songLink"); if (tr && tr.id) { a.href = `https://suno.com/song/${tr.id}`; a.hidden = false; } else a.hidden = true; }
   function sunoStop() {   // the embed can't be paused from outside: reload it without autoplay
     if (!suno) return; sunoPlaying = false;
     if (cur >= 0) sf.src = `https://suno.com/embed/${playlist[cur].id}`;
@@ -407,6 +412,8 @@
   }
   function enterSuno(list_) {
     suno = list_; playlist = list_.map(s => ({ name: s.title, id: s.id, sec: s.sec || 180 }));
+    setSongLink(playlist[0]);
+    const pl = (window.SUNO_PLAYLISTS || {})[albumName]; $("albumLink").hidden = !pl; if (pl) $("albumLink").href = `https://suno.com/playlist/${pl}`;
     document.body.classList.add("suno"); sunoUI();
   }
   function exitSuno() {
@@ -480,6 +487,7 @@
   $("play").onclick = () => {
     if (suno) return sunoPlaying ? sunoStop() : sunoPlay(cur < 0 ? 0 : cur);
     if (cur < 0) return play(0); graph(); ctx.resume(); audio.paused ? audio.play() : audio.pause(); };
+  ["songLink", "albumLink"].forEach(k => $(k).addEventListener("click", () => { if (sunoPlaying) sunoStop(); }));
   $("next").onclick = () => play(nxt()); $("prev").onclick = () => play(cur - 1);
   $("vol").oninput = e => audio.volume = e.target.value; audio.volume = .85;
   { let saved; try { saved = localStorage.getItem("bn-album"); } catch {}

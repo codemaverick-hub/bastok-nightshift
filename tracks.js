@@ -111,3 +111,12 @@ window.SUNO = {
     { title: "Last Watch on the Ramparts", id: "d035a3fc-9d33-4bac-9fb6-b0026fda5eb9", sec: 206 },
   ],
 };
+
+// Suno playlist ids, one per album (the "Album on Suno" link in the Music panel).
+// Note: Suno lists playlist songs newest first, so the order there is reversed.
+window.SUNO_PLAYLISTS = {
+  "Bastok Nightshift (Side A)": "8611807a-13a3-4964-bdbb-3f2b86a5026c",
+  "Bastok Nightshift (Side B)": "e31d6060-8d14-4561-8d4c-6d970a380a38",
+  "Bastok Iron Metal (Side A)": "1d4d255b-32b9-4464-9c90-444775c876d6",
+  "Bastok Iron Metal (Side B)": "1ef73443-020a-4f56-9920-cec2ba47dbd0",
+};
