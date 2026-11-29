@@ -1,0 +1,12 @@
+// Background clip sequence for studio.html. It plays top to bottom, then starts over.
+// "repeat" = how many times that clip plays before moving on (each loop is 5 s).
+// Clips that don't exist yet are skipped. You can also drop several clips on the page at once.
+// Seconds of crossfade between clips, to hide small mismatches at the joins (0 = hard cut).
+// Check the joins with:  python check-clips.py
+window.CLIP_XFADE = 0.4;
+window.CLIPS = [
+  { src: "art/elivira-window-seat-loop-v2.mp4", repeat: 6 },  // pose A: sipping tea, nodding
+  { src: "art/elivira-a-to-b.mp4",              repeat: 1 },  // sets the mug down, leans back
+  { src: "art/elivira-pose-b-loop.mp4",         repeat: 3 },  // pose B: resting against the window
+  { src: "art/elivira-b-to-a.mp4",              repeat: 1 },  // picks the mug back up
+];
