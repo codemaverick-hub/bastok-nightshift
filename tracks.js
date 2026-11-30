@@ -1,6 +1,6 @@
 // Albums for studio.html. Pick one from the "Album" menu on the page.
 // Put each Suno download at the path shown (tracks/<album>/<NN Title>.mp3).
-// Missing files are skipped, so the albums work even half-filled.
+// Each song plays its MP3 when the file is there and streams from Suno when it isn't, so albums can fill in one download at a time.
 // You can also drag MP3s onto the page; they are added to the current album.
 // Order = the order the songs were made (track 1 first). Side A = take 1, Side B = take 2.
 window.ALBUMS = {
@@ -60,7 +60,7 @@ window.TRACKS = [];
 // Suno song ids, same order as ALBUMS (track 01 first). When an album has no local MP3s,
 // studio.html plays these through Suno's embedded player (you must be signed in to Suno
 // in this browser, since the songs are private). sec = song length, used to auto-advance,
-// because the embed doesn't report when a song ends. Local MP3s, when present, win.
+// because the embed doesn't report when a song ends. A song's local MP3, when present, wins for that song.
 window.SUNO = {
   "Bastok Nightshift (Side A)": [
     { title: "Furnace Light at Closing Time", id: "20ef4da7-ff27-4334-871d-b4019660e39a", sec: 192 },
