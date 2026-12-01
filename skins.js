@@ -40,6 +40,36 @@ window.SKINS = {
       jazz: { settings: { dust: 22, embers: 3 }, glow: .8 },
     },
   },
+  adelheid: {
+    name: "Adelheid", era: "past",
+    still: "art/adelheid-window-seat.jpg",
+    clips: [],
+    fx: {
+      match: /adelheid-window-seat/i,
+      aspect: 1672 / 941,
+      fx: {
+        emit: [
+          { t: "steam", x: .372, y: .412, s: .7, a: .8 },   // mug
+          { t: "glow",  x: .369, y: .080, s: .9, a: .6 },   // hanging lantern
+          { t: "flame", x: .764, y: .522, s: .6, a: .7 },   // candle flame on the sill
+          { t: "glow",  x: .764, y: .530, s: .8, a: .5 },   // candle light spill
+        ],
+        rain: [   // the still has no moving rain, so these are a little stronger than Elivira's
+          { x: .447, y: .000, w: .091, h: .285, d: .7 },
+          { x: .546, y: .000, w: .135, h: .285, d: .7 },
+          { x: .447, y: .305, w: .091, h: .290, d: .7 },
+          { x: .546, y: .305, w: .135, h: .290, d: .7 },
+          { x: .695, y: .000, w: .145, h: .285, d: .7 },
+          { x: .848, y: .000, w: .100, h: .240, d: .7 },
+          { x: .695, y: .305, w: .043, h: .290, d: .7 },
+          { x: .738, y: .305, w: .060, h: .190, d: .7 },
+        ],
+      },
+      settings: { dust: 40, embers: 8, snow: 0 },
+      metal: { settings: { dust: 45, embers: 30 }, glow: 1.35 },
+      jazz: { settings: { dust: 22, embers: 3 }, glow: .8 },
+    },
+  },
 };
 
 // --- residents engine v2 (same in every studio) ---
@@ -63,12 +93,13 @@ window.SKINS = {
   .residents { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; min-width: 0; }
   .residents > span { flex: none; }
   .residents .strip { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
-    overscroll-behavior-x: contain; flex: 1 1 auto; min-width: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 10px), transparent); mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 10px), transparent); padding: 0 6px; }
+    overscroll-behavior-x: contain; flex: 1 1 0; min-width: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 10px), transparent); mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 10px), transparent); padding: 0 6px; }
   .residents .strip::-webkit-scrollbar { display: none; }
   .residents .strip button { flex: none; white-space: nowrap; scroll-snap-align: center; }
   .residents .era { font-size: .78em; opacity: .7; margin-left: 4px; }
   .residents .arrow { flex: none; padding-left: 8px; padding-right: 8px; }
-  .residents button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }`;
+  .residents button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  @media (max-width: 760px), (pointer: coarse) { .residents { flex-wrap: wrap; } .residents > span { flex-basis: 100%; } }`;
   document.head.append(css);
   const go = (k) => {
     if (k === key) return;
