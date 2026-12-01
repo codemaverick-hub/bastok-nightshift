@@ -32,4 +32,6 @@ window.DEFAULT_FX = {
   settings: { dust: 35, embers: 6, snow: 0 },
   // Bastok Iron Metal albums: hotter forge. Metal mode also adds 80 embers and the furnace glow.
   metal: { settings: { dust: 45, embers: 30 }, glow: 1.35 },
+  // Bastok After Hours jazz albums: warm and dim (less dust, almost no embers, softer glows).
+  jazz: { settings: { dust: 22, embers: 3 }, glow: .8 },
 };

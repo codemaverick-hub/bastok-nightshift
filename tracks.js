@@ -52,6 +52,30 @@ window.ALBUMS = {
     "09 Mythril Hearts.mp3",
     "10 Last Watch on the Ramparts.mp3",
   ],
+  "Bastok After Hours (Side A)": [
+    "01 Lanterns at the Steaming Sheep.mp3",
+    "02 Muted Horn in the Markets.mp3",
+    "03 Rain on the Copper Rail.mp3",
+    "04 The Musketeer's Last Request.mp3",
+    "05 Brushes and Brass at Midnight.mp3",
+    "06 Cobalt Blue Ballad.mp3",
+    "07 Smoke Rings in the Metalworks.mp3",
+    "08 Galka Bass Walk.mp3",
+    "09 Pipe Steam and Velvet.mp3",
+    "10 Last Call in Port Bastok.mp3",
+  ],
+  "Bastok After Hours (Side B)": [
+    "01 Lanterns at the Steaming Sheep.mp3",
+    "02 Muted Horn in the Markets.mp3",
+    "03 Rain on the Copper Rail.mp3",
+    "04 The Musketeer's Last Request.mp3",
+    "05 Brushes and Brass at Midnight.mp3",
+    "06 Cobalt Blue Ballad.mp3",
+    "07 Smoke Rings in the Metalworks.mp3",
+    "08 Galka Bass Walk.mp3",
+    "09 Pipe Steam and Velvet.mp3",
+    "10 Last Call in Port Bastok.mp3",
+  ],
 };
 
 // Optional extra loose files (old format, still supported).
@@ -110,6 +134,30 @@ window.SUNO = {
     { title: "Mythril Hearts", id: "0379fa51-a9f5-48d0-b23d-55466e1772e6", sec: 249 },
     { title: "Last Watch on the Ramparts", id: "d035a3fc-9d33-4bac-9fb6-b0026fda5eb9", sec: 206 },
   ],
+  "Bastok After Hours (Side A)": [
+    { title: "Lanterns at the Steaming Sheep", id: "ee1a2ebb-3128-40b2-a286-d86563e38e04", sec: 189 },
+    { title: "Muted Horn in the Markets", id: "af0422e1-1e3f-44d0-bc40-dc143a39b3ae", sec: 199 },
+    { title: "Rain on the Copper Rail", id: "d3edb8ee-1bb3-4447-920b-2dcfef4bb65e", sec: 198 },
+    { title: "The Musketeer's Last Request", id: "3a463d43-3d65-451d-82e0-c37bb878f1f7", sec: 207 },
+    { title: "Brushes and Brass at Midnight", id: "246373d6-c1ae-4de4-b0ac-b5db2db411f6", sec: 184 },
+    { title: "Cobalt Blue Ballad", id: "b957a4bb-857b-46dc-a283-8aa4b10b57b9", sec: 195 },
+    { title: "Smoke Rings in the Metalworks", id: "8f0315c1-b817-464e-b288-e7762113d9b3", sec: 193 },
+    { title: "Galka Bass Walk", id: "96f13598-7bbb-4b19-abd7-fa1a4a97d4d6", sec: 181 },
+    { title: "Pipe Steam and Velvet", id: "5656b506-233d-477b-a2b5-37711b2064b7", sec: 219 },
+    { title: "Last Call in Port Bastok", id: "007c5855-cdd8-4d9c-a3e0-c332af11487a", sec: 193 },
+  ],
+  "Bastok After Hours (Side B)": [
+    { title: "Lanterns at the Steaming Sheep", id: "cc96309c-0a5d-4b4b-ba9a-d2efbf0efbe8", sec: 209 },
+    { title: "Muted Horn in the Markets", id: "91d87ee6-d0b6-483a-b668-b2bc7bdf03c2", sec: 193 },
+    { title: "Rain on the Copper Rail", id: "acd25d24-9969-49e9-85e7-14590a336e09", sec: 204 },
+    { title: "The Musketeer's Last Request", id: "7cb0b399-dd90-4e48-b985-907e38621717", sec: 208 },
+    { title: "Brushes and Brass at Midnight", id: "df8a0dab-12cd-4add-8b05-837977f92586", sec: 210 },
+    { title: "Cobalt Blue Ballad", id: "192dbf88-1178-458e-80b0-b69a6218f8f4", sec: 215 },
+    { title: "Smoke Rings in the Metalworks", id: "b34116db-1f69-4849-9942-1fac2a8ef263", sec: 195 },
+    { title: "Galka Bass Walk", id: "51fd987a-8044-46c3-a450-fecfebc4fff6", sec: 194 },
+    { title: "Pipe Steam and Velvet", id: "31061388-1d6d-420c-b7ca-96288652d227", sec: 210 },
+    { title: "Last Call in Port Bastok", id: "133cb6dc-e4ee-47ef-b8b8-c7f52796abc6", sec: 202 },
+  ],
 };
 
 // Suno playlist ids, one per album (the "Album on Suno" link in the Music panel).
@@ -119,4 +167,6 @@ window.SUNO_PLAYLISTS = {
   "Bastok Nightshift (Side B)": "e31d6060-8d14-4561-8d4c-6d970a380a38",
   "Bastok Iron Metal (Side A)": "1d4d255b-32b9-4464-9c90-444775c876d6",
   "Bastok Iron Metal (Side B)": "1ef73443-020a-4f56-9920-cec2ba47dbd0",
+  "Bastok After Hours (Side A)": "154f89fe-59db-43aa-b43e-4f5ede5c56e8",
+  "Bastok After Hours (Side B)": "73dfdc88-e051-4bde-bd21-76e24490511a",
 };
