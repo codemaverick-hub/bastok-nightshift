@@ -1,0 +1,18 @@
+{
+ "name": "Bastok Nightshift",
+ "short_name": "Bastok Nightshift",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#0a0d1a",
+ "theme_color": "#0a0d1a",
+ "icons": [
+  {
+   "src": "art/ayame-window-seat.jpg",
+   "sizes": "512x512",
+   "type": "image/jpeg",
+   "purpose": "any"
+  }
+ ]
+}
