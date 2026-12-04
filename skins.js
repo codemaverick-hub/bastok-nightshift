@@ -12,7 +12,7 @@ window.SKINS = {
   default: { name: "Elivira", era: "past" },
   ayame: {
     name: "Ayame", era: "present", aliases: ["alt"],
-    still: "art/ayame-window-seat.jpg",
+    still: "art/ayame-window-seat-v2.jpg",
     clips: [],
     fx: {
       match: /ayame-window-seat/i,
@@ -42,7 +42,7 @@ window.SKINS = {
   },
   adelheid: {
     name: "Adelheid", era: "past",
-    still: "art/adelheid-window-seat.jpg",
+    still: "art/adelheid-window-seat-v2.jpg",
     clips: [],
     fx: {
       match: /adelheid-window-seat/i,
@@ -53,6 +53,36 @@ window.SKINS = {
           { t: "glow",  x: .369, y: .080, s: .9, a: .6 },   // hanging lantern
           { t: "flame", x: .764, y: .522, s: .6, a: .7 },   // candle flame on the sill
           { t: "glow",  x: .764, y: .530, s: .8, a: .5 },   // candle light spill
+        ],
+        rain: [   // the still has no moving rain, so these are a little stronger than Elivira's
+          { x: .447, y: .000, w: .091, h: .285, d: .7 },
+          { x: .546, y: .000, w: .135, h: .285, d: .7 },
+          { x: .447, y: .305, w: .091, h: .290, d: .7 },
+          { x: .546, y: .305, w: .135, h: .290, d: .7 },
+          { x: .695, y: .000, w: .145, h: .285, d: .7 },
+          { x: .848, y: .000, w: .100, h: .240, d: .7 },
+          { x: .695, y: .305, w: .043, h: .290, d: .7 },
+          { x: .738, y: .305, w: .060, h: .190, d: .7 },
+        ],
+      },
+      settings: { dust: 40, embers: 8, snow: 0 },
+      metal: { settings: { dust: 45, embers: 30 }, glow: 1.35 },
+      jazz: { settings: { dust: 22, embers: 3 }, glow: .8 },
+    },
+  },
+  cornelia: {
+    name: "Cornelia", era: "present",
+    still: "art/cornelia-window-seat.jpg",
+    clips: [],
+    fx: {
+      match: /ayame-window-seat/i,
+      aspect: 1672 / 941,
+      fx: {
+        emit: [
+          { t: "steam", x: .372, y: .440, s: .7, a: .8 },   // mug
+          { t: "glow",  x: .368, y: .070, s: .9, a: .6 },   // hanging lantern
+          { t: "flame", x: .765, y: .555, s: .6, a: .7 },   // candle flame on the sill
+          { t: "glow",  x: .765, y: .563, s: .8, a: .5 },   // candle light spill
         ],
         rain: [   // the still has no moving rain, so these are a little stronger than Elivira's
           { x: .447, y: .000, w: .091, h: .285, d: .7 },
